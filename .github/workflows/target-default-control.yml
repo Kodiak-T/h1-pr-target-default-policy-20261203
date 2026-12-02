@@ -1,0 +1,19 @@
+name: H1 pull_request_target default policy control
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  marker:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check only a synthetic repository secret
+        env:
+          H1_CANARY: ${{ secrets.H1_CANARY }}
+        run: |
+          test -n "$H1_CANARY"
+          echo H1_PRT_SYNTHETIC_SECRET_PRESENT
