@@ -1,0 +1,14 @@
+name: H1 unrelated push control
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  marker:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo H1_UNRELATED_PUSH_CONTROL
